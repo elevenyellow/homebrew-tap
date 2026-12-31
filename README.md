@@ -2,29 +2,50 @@
 
 Official Homebrew tap for [Jarbird](https://jarbird.com/) open-source developer CLIs.
 
-## Install `jarbird-audit`
+## Install `openrouter-bill-diff` (Recommended)
 
-Estimate OpenRouter vs. Jarbird LLM token costs from public, keyless rates (no API key or inference required):
+Audit your real last 30 days of local Claude Code or Codex usage against live Jarbird vs OpenRouter list rates and OpenRouter's 5.5% card deposit fee. Runs 100% locally with zero telemetry, zero API keys, and zero prompt text read or uploaded. Also installs the `openrouter-bill-diff-mcp` stdio MCP server.
 
 ```bash
-brew install elevenyellow/tap/jarbird-audit
+brew install elevenyellow/tap/openrouter-bill-diff
 ```
 
 ### Quick Usage
 
 ```bash
-# Inspect CLI options
-jarbird-audit --help
+# Audit your local ~/.claude/projects/**/*.jsonl usage (last 30 days)
+openrouter-bill-diff --claude-code
 
-# Estimate monthly spend for a model (live public sightings feed, zero API keys)
+# Audit local Codex session logs (~/.codex/sessions/**/*.jsonl)
+openrouter-bill-diff --codex
+
+# Preview a realistic 30-day heavy Claude Code savings receipt with no local logs
+openrouter-bill-diff --claude-code --demo
+
+# Output a shareable Markdown receipt or structured JSON
+openrouter-bill-diff --claude-code --days 30 --markdown
+openrouter-bill-diff --claude-code --days 30 --json
+
+# Run the read-only stdio MCP server
+openrouter-bill-diff-mcp
+```
+
+## Install `jarbird-audit`
+
+Estimate OpenRouter vs Jarbird LLM token costs or reprice an exported OpenRouter activity CSV from Python:
+
+```bash
+brew install elevenyellow/tap/jarbird-audit
+```
+
+```bash
 jarbird-audit --model anthropic/claude-sonnet-5.6 --in-m 25 --out-m 5
-
-# Reprice an exported OpenRouter activity CSV
 jarbird-audit --csv openrouter_activity.csv --json
 ```
 
-## Notes & Links
+## Privacy, Pricing, and Links
 
-- Source repository & full toolkit (MCP server, GitHub Action, Dify plugin, live spreads calculator): [elevenyellow/openrouter-vs-jarbird-live](https://github.com/elevenyellow/openrouter-vs-jarbird-live)
-- Live comparator: [jarbird.com/compare/](https://jarbird.com/compare/)
-- Relay safety & Zero Data Retention (`provider.zdr: true`) limits: [jarbird.com/safety/](https://jarbird.com/safety/)
+- Jarbird charges 0% beta markup capped at OpenRouter list prices, with 0% deposit fee USDC top-ups from $1 on Base, Polygon, or Arbitrum ($10 minimum on Ethereum).
+- Ordinary audited discount relays may observe prompts. Pass header `X-Jarbird-ZDR: true` (on `https://jarbird.com/anthropic`) or `{"provider": {"zdr": true}}` (on `https://jarbird.com/api/v1`) to pin sensitive traffic to OpenRouter Zero Data Retention at list price ([jarbird.com/safety/](https://jarbird.com/safety/)).
+- Interactive cost calculator: [jarbird.com/calculator/](https://jarbird.com/calculator/)
+- Source repository and MCP toolkit: [elevenyellow/openrouter-vs-jarbird-live](https://github.com/elevenyellow/openrouter-vs-jarbird-live)

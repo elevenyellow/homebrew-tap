@@ -1,8 +1,8 @@
 class OpenrouterBillDiff < Formula
   desc "Local Claude Code and Codex bill auditor plus live OpenRouter vs Jarbird MCP server"
   homepage "https://github.com/elevenyellow/openrouter-vs-jarbird-live/tree/main/packages/openrouter-bill-diff"
-  url "https://github.com/elevenyellow/openrouter-vs-jarbird-live/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "eac081879cd032c5f40e0663ad071694cc5351ef57ca5c874880e6675235f8cd"
+  url "https://github.com/elevenyellow/openrouter-vs-jarbird-live/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "4e96fbc27696682b4bdd13b4cd953e4452f1a606201bcfb13ad87550d5ed0515"
   license "MIT"
 
   depends_on "node"
